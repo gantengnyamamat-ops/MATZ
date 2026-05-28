@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARNING!</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ff3333;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        #prank-container {
+            text-align: center;
+            max-width: 600px;
+            padding: 30px;
+            border: 2px solid #ff3333;
+            background-color: #111;
+            box-shadow: 0 0 20px rgba(255, 51, 51, 0.5);
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            animation: blink 1s infinite;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #222;
+            border: 1px solid #ff3333;
+            height: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #ff3333;
+            transition: width 0.4s ease;
+        }
+
+        #status-text {
+            font-size: 1rem;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Tombol Start Awal */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .btn-danger {
+            background-color: #ff3333;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(255, 51, 51, 0.7);
+        }
+
+        .btn-danger:hover {
+            background-color: #cc0000;
+        }
+
+        /* Animasi Kedap-Kedip */
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay untuk memicu interaksi (agar suara/full screen bisa jalan) -->
+    <div id="overlay">
+        <button class="btn-danger" onclick="startPrank()">KLIK UNTUK MASUK</button>
+    </div>
+
+    <!-- Konten Prank Utama -->
+    <div id="prank-container">
+        <h1 id="title">⚠️ WARNING ⚠️</h1>
+        <p id="message">Sistem mendeteksi aktivitas ilegal. Menghapus seluruh data internal, foto galleri, dan akun media sosial Anda...</p>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="myBar"></div>
+        </div>
+        
+        <div id="status-text">Menginisialisasi penghapusan...</div>
+    </div>
+
+    <script>
+        // Daftar teks status palsu agar terlihat meyakinkan
+        const statusUpdates = [
+            "Mengakses penyimpanan internal...",
+            "Menghapus folder DCIM/Photos (48 GB)...",
+            "Mengosongkan cache WhatsApp & Chat History...",
+            "Memformat sistem operasi...",
+            "Mengirim data pribadi ke server publik...",
+            "Proses hampir selesai..."
+        ];
+
+        function startPrank() {
+            // Sembunyikan tombol awal
+            document.getElementById('overlay').style.display = 'none';
+            
+            // Buat otomatis Fullscreen (biar makin panik)
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+
+            let elem = document.getElementById("myBar");
+            let statusText = document.getElementById("status-text");
+            let messageText = document.getElementById("message");
+            let titleText = document.getElementById("title");
+            let container = document.getElementById("prank-container");
+            
+            let width = 0;
+            let statusIndex = 0;
+            
+            let id = setInterval(frame, 150); // Kecepatan loading
+
+            function frame() {
+                if (width >= 100) {
+                    clearInterval(id);
+                    // Saat loading selesai -> JUMP SCARE / KENA ZONK!
+                    titleText.innerText = "🤣 ZONK! 🤣";
+                    titleText.style.color = "#00ff00";
+                    container.style.borderColor = "#00ff00";
+                    container.style.boxShadow = "0 0 20px rgba(0, 255, 0, 0.5)";
+                    messageText.innerText = "Ciyeee panik yaaa? 😂 Kagak ada yang dihapus kok, santai! Muka lu tegang amat kayak belum bayar utang.";
+                    statusText.innerText = "Prank Sukses! Silakan tutup tab ini.";
+                    statusText.style.color = "#00ff00";
+                } else {
+                    width++;
+                    elem.style.width = width + '%';
+                    
+                    // Ganti teks status secara berkala berdasarkan persentase
+                    if (width == 15) statusText.innerText = statusUpdates[0];
+                    if (width == 35) statusText.innerText = statusUpdates[1];
+                    if (width == 55) statusText.innerText = statusUpdates[2];
+                    if (width == 75) statusText.innerText = statusUpdates[3];
+                    if (width == 90) statusText.innerText = statusUpdates[4];
+                    if (width == 98) statusText.innerText = statusUpdates[5];
+                }
+            }
+        }
+    </script>
+</body>
+</html>
